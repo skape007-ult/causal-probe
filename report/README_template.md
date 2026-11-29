@@ -12,6 +12,8 @@ Open it in Colab and choose *Runtime → Run all*. It needs a CPU only, no model
 
 **Status:** final, version **v1.0.1** (git tag `v1.0.1`, Sunday 15 November 2026; v1.0 differs only in the review count on the results page). The results page below was checked sentence by sentence against the result files by an independent reviewer (`notes/audit_results_wording_raw.md`); every number on it is read from `results/*.json` when the documents are built, and the end-to-end script regenerated every number of the project on 14 to 15 November (`notes/log.md`). What is left for next week is in `notes/handoff.md`.
 
+**How this was made.** I directed this project with an AI coding agent, Claude Code, which wrote all of the code, ran the analyses and drafted every document, this README, `RESULTS.md` and the report included. The independent reviews mentioned throughout were done by fresh AI agents, not people. My part was the direction: I set the scope, priorities, compute limits and deadlines; made the decisions recorded as mine in `notes/log.md` (among them the rule that nothing unaudited goes on the results page), often by choosing among options the agent and reviewers put to me; and approved the wording of the v1.0 results page. I launched most of the Kaggle runs by hand. I did not write the code.
+
 <!-- INCLUDE:RESULTS -->
 
 The same page as a file: `RESULTS.md`. How the story unfolded, in plain language: `EXPLAINER.md`, "Start here".

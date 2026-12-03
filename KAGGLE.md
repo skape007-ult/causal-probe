@@ -273,7 +273,7 @@ run shows the result within a minute: it must print `platform: kaggle | archives
 
 # Round 3 (Fri 13 Nov, late): depth on the three headline claims
 
-Decision D32 in `EXPLAINER.md`. Quota is no longer the limit; two concurrent sessions and Sunday 10:00 are.
+Decision D32 in `notes/process/decision_log.md`. Quota is no longer the limit; two concurrent sessions and Sunday 10:00 are.
 **Nothing is launched after Saturday 18:00 (Toronto).** Every notebook below is one *Save & Run All*, writes its
 archives and `STATUS.txt` to `/kaggle/working/kaggle_out`, and is pinned to commit `988941b` (shown in its first
 code cell).

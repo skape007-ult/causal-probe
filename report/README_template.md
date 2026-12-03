@@ -1,6 +1,6 @@
 # causal-probe
 
-**[Results in one page](RESULTS.md)** · [Check in 5 minutes](#check-the-headline-in-5-minutes) · [Report](report/report.md) · [Start here](EXPLAINER.md) · [Reproduce](#reproduction) · [Next phase and checks](notes/handoff.md)
+**[Results in one page](RESULTS.md)** · [Check in 5 minutes](#check-the-headline-in-5-minutes) · [Report](report/report.md) · [Start here](EXPLAINER.md) · [Reproduce](#reproduction) · [Next phase and checks](notes/process/handoff.md)
 
 Do small open-weight language models internally represent the correct answer to formal causal-reasoning questions that they answer wrongly? A probing, steering and patching study on Corr2Cause and CLadder, run on an 8 GB laptop plus free Kaggle and Colab GPU sessions.
 
@@ -10,7 +10,7 @@ Do small open-weight language models internally represent the correct answer to 
 
 Open it in Colab and choose *Runtime → Run all*. It needs a CPU only, no model weights, and takes about a minute on two CPUs. It downloads the official Corr2Cause files from Hugging Face at the pinned revision and recomputes three things with this repository's own code: claim 1's hypothesis-only AUROC on the official test split ({{benchmark_baselines.json|corr2cause_official_splits/test/hypothesis_only/auroc|ci}}); that hypothesis-only, premise-only and additive whole-prompt classifiers are at chance on the debiased pool; and that prompt length still leaks within a hypothesis type there (AUROC {{probe_content_qwen3b_c2c_debiased.json|baselines/A_no_binding_interaction/template_x_prompt_length/auroc|ci}}). Each number is printed beside the value committed in `results/`, with a pass/fail line. The notebook does not rerun anything that needs a model (probes, steering, patching); for those, see [Reproduction](#reproduction).
 
-**Status:** final, version **v1.0.1** (git tag `v1.0.1`, Sunday 15 November 2026; v1.0 differs only in the review count on the results page). The results page below was checked sentence by sentence against the result files by an independent reviewer (`notes/audit_results_wording_raw.md`); every number on it is read from `results/*.json` when the documents are built, and the end-to-end script regenerated every number of the project on 14 to 15 November (`notes/log.md`). What is left for next week is in `notes/handoff.md`.
+**Status:** final, version **v1.0.1** (git tag `v1.0.1`, Sunday 15 November 2026; v1.0 differs only in the review count on the results page). The results page below was checked sentence by sentence against the result files by an independent reviewer (`notes/audit_results_wording_raw.md`); every number on it is read from `results/*.json` when the documents are built, and the end-to-end script regenerated every number of the project on 14 to 15 November (`notes/log.md`). What is left for next week is in `notes/process/handoff.md`.
 
 **How this was made.** I directed this project with an AI coding agent, Claude Code, which wrote all of the code, ran the analyses and drafted every document, this README, `RESULTS.md` and the report included. The independent reviews mentioned throughout were done by fresh AI agents, not people. My part was the direction: I set the scope, priorities, compute limits and deadlines; made the decisions recorded as mine in `notes/log.md` (among them the rule that nothing unaudited goes on the results page), often by choosing among options the agent and reviewers put to me; and approved the wording of the v1.0 results page. I launched most of the Kaggle runs by hand. I did not write the code.
 
@@ -76,7 +76,7 @@ How to read each figure: `EXPLAINER.md`, section "How to read each figure".
 | `notes/upstream_issues.md` | Bugs and documentation gaps found on the way, with minimal reproductions (not filed) |
 | `notes/prior_work.md` | Prior-work check for the benchmark note: what was opened, what was found, the queries |
 | `notes/audit_*_raw.md`, `notes/claims_pass_*_raw.md` | The raw reports of the eighteen independent reviews and two claims passes |
-| `notes/handoff.md` | What is finished, the next phase, and what to verify by hand before using any of this |
+| `notes/process/handoff.md` | What is finished, the next phase, and what to verify by hand before using any of this |
 | `KAGGLE.md` | How to run the GPU part (first run and round 2) |
 
 ## Limitations

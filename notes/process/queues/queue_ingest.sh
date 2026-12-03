@@ -1,9 +1,9 @@
 #!/bin/bash
 # CPU analysis of the first Kaggle run's caches (Qwen 3B: all probe sets; Gemma: debiased pool), then
 # the steering re-analysis for every new steering file. Run under scripts/guarded.sh.
-#   ./scripts/guarded.sh queue_ingest ./scripts/queue_ingest.sh
+#   ./scripts/guarded.sh queue_ingest ./notes/process/queues/queue_ingest.sh
 set -u
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../../.."
 PY=.venv/bin/python
 run () { echo "=== $(date +%H:%M:%S) $*"; "$@" || echo "!!! FAILED ($?): $*"; }
 # the debiased pool first: it decides the headline

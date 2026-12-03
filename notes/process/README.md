@@ -6,6 +6,7 @@ They are dated records, so a later entry may supersede an earlier one. Moving th
 
 | File | What it is |
 |---|---|
+| [`decision_log.md`](decision_log.md) | The numbered decisions (D1 to D37): what was decided, the alternatives, why, and what would have changed it |
 | [`../log.md`](../log.md) | The lab notebook: what was expected before each experiment, and how the result compared |
 | [`handoff.md`](handoff.md) | State of the project at version 1.0, the plan for the next phase, and a list of things to verify by hand |
 | [`progress.md`](progress.md) | Status notes written during the work, newest first |

@@ -3,7 +3,7 @@
 ## FINAL, Sunday 15 November 08:11: version v1.0
 
 - `RESULTS.md` final (last change: Q5 and Q7, commit `fc0b2fc`, on the owner's instruction). Claim 2's headline reads "With the hypothesis-only and premise-only shortcuts removed (prompt length still leaks within a hypothesis type)"; "every single-input shortcut removed" is gone since the final pass (`a3958de`). Known stale word, left as the owner closed the page: "Seventeen reviews" (eighteen on file).
-- `README.md`: final status, exact reproduction steps, tag noted. `notes/handoff.md`: what is finished, next phase (D3, then D1, D2 if justified), and the verification checklist. `study/`: final reading order for the week; fifteen questions marked ★. Report Section 8 empty for the owner.
+- `README.md`: final status, exact reproduction steps, tag noted. `notes/process/handoff.md`: what is finished, next phase (D3, then D1, D2 if justified), and the verification checklist. `study/`: final reading order for the week; fifteen questions marked ★. Report Section 8 empty for the owner.
 - Tests: 49 passed. No file over 20 MB, no weights, data or cache in the repository. The rehearsal worktree is removed.
 - Tag: `v1.0` on the commit that adds this section.
 
@@ -35,11 +35,11 @@
 
 ## STATUS, Saturday 14 November 17:38 (the block below it is the status of 11:40; this one supersedes it where they differ)
 
-- **RESULTS.md:** cut to 834 words and committed on the user's approval (`5d4d465`). Rule since 12:25: no wording change without the user's answer; three changes are queued in `notes/results_md_queue.md` (Q3a to Q3c: drop the 9B from the status line; in claim 2's caveat remove "go against it for direct-causation hypotheses (0.442)", add the prompt-length control for the 7B model and one sentence on the 9B; add the pool's prompt-length leak to the first limitation).
+- **RESULTS.md:** cut to 834 words and committed on the user's approval (`5d4d465`). Rule since 12:25: no wording change without the user's answer; three changes are queued in `notes/process/results_md_queue.md` (Q3a to Q3c: drop the 9B from the status line; in claim 2's caveat remove "go against it for direct-causation hypotheses (0.442)", add the prompt-length control for the 7B model and one sentence on the 9B; add the pool's prompt-length leak to the first limitation).
 - **Gemma-2-9B** (`r3_gemma9b`): ingested, audited (sixteenth review, `notes/audit_gemma9b_answers_raw.md`). Within-string AUROC 0.542, but 0.52 with prompt length removed: not shown beyond a response to prompt length. The 7B result survives that control (0.53; 0.55 with adjacency fixed). The control is in `answer_bias.json` for all six models. Its probe ladder is unfinished: C = 0.01 done, the other steps were stopped by the swap watchdog and are queued behind the rehearsal.
 - **Kaggle, launched by the user at about 16:50, not returned:** the settle run for Qwen 3B and the all-pairs patching run for Qwen 3B. Not launched and not wanted: the all-pairs patching run for Gemma. No fine-tuning pilot exists.
 - **Rehearsal of `scripts/run_all.sh`** in `../rehearsal_run_all` (isolated worktree, cloned cache): first part (tier 1 of three models) ran without error and reproduced every committed number; second part (Qwen 3B tier 1, the 7B path, everything after the tier-1 loop) running since 17:09, log `logs/rehearsal2.log` there.
-- **Freeze (user):** after the two Qwen 3B runs are ingested and audited, no new analyses; then `scripts/run_all.sh` end to end in the real checkout tonight; Sunday 10:00 to 14:00 packaging and the rest of `notes/handoff.md` (started; next-phase section written).
+- **Freeze (user):** after the two Qwen 3B runs are ingested and audited, no new analyses; then `scripts/run_all.sh` end to end in the real checkout tonight; Sunday 10:00 to 14:00 packaging and the rest of `notes/process/handoff.md` (started; next-phase section written).
 - **Sixteen reviews so far**; RESULTS.md says fifteen (the sixteenth is the 9B one). Queue the count with the next RESULTS.md change.
 
 ## STATUS, Saturday 14 November 11:39 (supersedes everything below where they differ)
@@ -52,7 +52,7 @@
 - *Steering comparisons:* 4 of 32 beyond all 20 controls (1.52 by chance), 3 of 16 on the debiased pool; the gold class-mean differences rank above their controls on average (6.4 of 21), which at the answer position on the debiased pool, in three of four models, is the answers' own within-question correlation with the label read back and does not show that validity is used. Unexplained at the end of the hypothesis.
 - *Held-out ("settle") test, Qwen 1.5B:* returned, audited (fifteenth review): p = 0.12 against 500 controls; the slope kept its sign at under half the size and lay inside its controls. Its second question is confounded with prompt length and is not read.
 
-**Rules since 12:25 (user).** (1) No change to RESULTS.md wording without the user's answer; proposals and reasons go into `notes/results_md_queue.md` (cuts to one page are queued there). (2) After the remaining runs are ingested and audited: no new analyses. (3) `scripts/run_all.sh` end to end tonight, failures fixed. A rehearsal is running since 12:35 in `/Users/SahilPaliwal/Documents/causal-probe/rehearsal_run_all` (a git worktree with a cloned cache; log `logs/rehearsal_run_all.log` there; remove with `git worktree remove` when done). (4) Sunday 10:00 to 14:00: packaging and `notes/handoff.md` (what is finished; next phase D1, D2, D3; what the user must verify before using any of it in an application).
+**Rules since 12:25 (user).** (1) No change to RESULTS.md wording without the user's answer; proposals and reasons go into `notes/process/results_md_queue.md` (cuts to one page are queued there). (2) After the remaining runs are ingested and audited: no new analyses. (3) `scripts/run_all.sh` end to end tonight, failures fixed. A rehearsal is running since 12:35 in `/Users/SahilPaliwal/Documents/causal-probe/rehearsal_run_all` (a git worktree with a cloned cache; log `logs/rehearsal_run_all.log` there; remove with `git worktree remove` when done). (4) Sunday 10:00 to 14:00: packaging and `notes/process/handoff.md` (what is finished; next phase D1, D2, D3; what the user must verify before using any of it in an application).
 
 **Kaggle (user's side).** Returned: `r3s_qwen15b`. Launched and not returned: `r3_gemma9b`. Queued by the user for today, launch before 18:00: the two runs on all available patching pairs, then the settle run for Qwen 3B. Cut-off for RESULTS.md: Sunday 08:00, audited only. Packaging from Sunday 10:00.
 
@@ -85,7 +85,7 @@ A claims pass on the report and README then found 43 + 9 sentences that were sta
 
 ### 2. Not changed, waiting for you
 
-- **`RESULTS.md`.** Claim 3 is still worded for one model. Proposed rewording, evidence for and against, three options: **`notes/claim3_proposed_rewording.md`**. Nine smaller stale items in `RESULTS.md` are listed in `notes/claims_pass_14nov_raw.md`, list C.
+- **`RESULTS.md`.** Claim 3 is still worded for one model. Proposed rewording, evidence for and against, three options: **`notes/process/claim3_proposed_rewording.md`**. Nine smaller stale items in `RESULTS.md` are listed in `notes/claims_pass_14nov_raw.md`, list C.
 - **Report Section 8** is still empty.
 
 ### 3. Ready to launch (all on repo `main`; first code cell shows `COMMIT = "988941b…"`)
@@ -111,7 +111,7 @@ A claims pass on the report and README then found 43 + 9 sentences that were sta
 ### 4. What I need from you
 
 1. **B (Qwen 7B) and D (Gemma) zips** in `kaggle_in/r2_qwen7b/` and `kaggle_in/r2_gemma/` (or `kaggle_out/<run>/` as you did last night; either works). Both were launched from pin `6eb0f87`: they write no `STATUS.txt`, which the ingest accepts. **B has a known weak point at that pin:** if 4-bit loading failed and it fell back to two GPUs, the cache stage will show FAILED (a bug fixed one commit later). Then rerun `notebooks/kaggle_r2_qwen7b.ipynb` from the current repo; nothing from the failed run needs keeping.
-2. **Your decision on claim 3**: option A, B or C in `notes/claim3_proposed_rewording.md`.
+2. **Your decision on claim 3**: option A, B or C in `notes/process/claim3_proposed_rewording.md`.
 3. **Whether to launch the settle run**, knowing it may be uninformative (table above).
 
 ### 5. What I am unsure about
@@ -134,7 +134,7 @@ A claims pass on the report and README then found 43 + 9 sentences that were sta
 
 Repo root: this directory. Venv: `.venv` (uv, Python 3.12). Run things as `.venv/bin/python scripts/...`.
 
-**Compute rules (user instruction, Fri 13 Nov):** this 8 GB laptop does light work only: CPU analysis on existing caches, figures, writing, and Qwen 0.5B/1.5B GPU jobs one at a time. `OMP_NUM_THREADS=2`, background jobs under `nice`, stop any job that pushes memory into swap. **No Gemma model passes on this machine. Do not run `scripts/queue_night.sh`.** Gemma interventions, the SAE tier and the larger model run on Kaggle (`KAGGLE.md`), launched by the user.
+**Compute rules (user instruction, Fri 13 Nov):** this 8 GB laptop does light work only: CPU analysis on existing caches, figures, writing, and Qwen 0.5B/1.5B GPU jobs one at a time. `OMP_NUM_THREADS=2`, background jobs under `nice`, stop any job that pushes memory into swap. **No Gemma model passes on this machine. Do not run `notes/process/queues/queue_night.sh`.** Gemma interventions, the SAE tier and the larger model run on Kaggle (`KAGGLE.md`), launched by the user.
 
 Last updated: Sat 2026-11-14 01:45 (Toronto). The section above is current; the sections below are from Friday night and are kept for the restart instructions.
 
@@ -164,7 +164,7 @@ Last updated: Sat 2026-11-14 01:45 (Toronto). The section above is current; the 
 
 ## If the laptop restarts
 
-1. `./scripts/guarded.sh queue_ingest2 ./scripts/queue_ingest2.sh` (idempotent; Qwen 3B probes on c2c_probe and cladder take about an hour each).
+1. `./scripts/guarded.sh queue_ingest2 ./notes/process/queues/queue_ingest2.sh` (idempotent; Qwen 3B probes on c2c_probe and cladder take about an hour each).
 2. Qwen 0.5B adjacency test and label-preserving patching (the runner skips finished stages):
    `./scripts/guarded.sh r2_local ./.venv/bin/python -u scripts/gpu_round2.py --run r2_qwen05b --models qwen0.5b --jobs adjacency,patch_same --out kaggle_out`
    Then, to add the transfer arm to the two `best` sites: delete `cache/qwen0.5b/c2c_debiased/steering_adjacency_final_best.npz` and `..._hyp_best.npz` and the markers `cache/_round2_markers_r2_qwen05b/r2.qwen0.5b.adjacency.final.best` and `...content_end.best`, and run the same command again.

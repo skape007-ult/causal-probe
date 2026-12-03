@@ -273,7 +273,7 @@ run shows the result within a minute: it must print `platform: kaggle | archives
 
 # Round 3 (Fri 13 Nov, late): depth on the three headline claims
 
-Decision D32 in `EXPLAINER.md`. Quota is no longer the limit; two concurrent sessions and Sunday 10:00 are.
+Decision D32 in `notes/process/decision_log.md`. Quota is no longer the limit; two concurrent sessions and Sunday 10:00 are.
 **Nothing is launched after Saturday 18:00 (Toronto).** Every notebook below is one *Save & Run All*, writes its
 archives and `STATUS.txt` to `/kaggle/working/kaggle_out`, and is pinned to commit `988941b` (shown in its first
 code cell).
@@ -325,7 +325,7 @@ comparisons on that pool, 24 in all) and a modest real effect, and found that mo
   leaves the primary test or at least everything needed to read what was computed.
 
 Test and threshold are in `notes/log.md` ("Ninth independent audit ... and the AMENDED pre-registration"). What each outcome would do
-to the wording of claim 3 is in `notes/claim3_proposed_rewording.md`, option C. The script refuses to start unless the 20-control
+to the wording of claim 3 is in `notes/process/claim3_proposed_rewording.md`, option C. The script refuses to start unless the 20-control
 result of the model is in its checkout (it is, from pin 988941b on). **What has and has not been tested:** end to end with a stand-in
 for the model (both arms, smoke configuration, resume from a partial file); every control family checked to be calibrated under a
 response unrelated to any label, if that response is isotropic (exact computation on the Qwen 3B and Qwen 1.5B activations); the

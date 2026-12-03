@@ -4,7 +4,7 @@
 
 **The question.** Small language models often answer formal causal-reasoning questions wrongly. When they do, can the correct answer still be read from their internal activations, and do they use it?
 
-This repository tests that on two benchmarks, Corr2Cause and CLadder, with linear probes, steering and activation patching.
+This repository tests that on two benchmarks, Corr2Cause and CLadder, with linear probes, steering and activation patching. It was run on an 8 GB laptop plus free Kaggle and Colab GPU sessions.
 
 ## What was found
 
@@ -112,7 +112,7 @@ git status --short && git diff --stat
 | `notebooks/` | One notebook per GPU run, pinned to the commit it ran at. [KAGGLE.md](KAGGLE.md) is the guide |
 | `repro/` | The 5-minute check |
 | `tests/` | Unit tests (`.venv/bin/python -m pytest`) |
-| `notes/` | Working notes: the [lab notebook](notes/log.md), the [decision log](notes/process/decision_log.md) and other [process notes](notes/process/README.md), the [prior-work check](notes/prior_work.md), [problems found in the benchmarks](notes/upstream_issues.md), and the raw review reports (`audit_*_raw.md`, `claims_pass_*_raw.md`) |
+| `notes/` | Working notes: the [lab notebook](notes/log.md), the [decision log](notes/process/decision_log.md) and other [process notes](notes/process/README.md), the [prior-work check](notes/prior_work.md), [problems found in the benchmarks](notes/upstream_issues.md), and the raw reports of the eighteen independent reviews and two claims passes (`audit_*_raw.md`, `claims_pass_*_raw.md`) |
 
 ## Status, and how this was made
 

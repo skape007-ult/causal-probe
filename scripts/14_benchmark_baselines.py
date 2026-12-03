@@ -1,5 +1,11 @@
 """How well do text-only baselines do on Corr2Cause and CLadder? (CPU only, no model, no cache.)
 
+Computes  accuracy, F1 and AUROC, with confidence intervals, of classifiers that see only the benchmark text
+Reads     data/raw/  (the released benchmark files; downloaded by download_data.py)
+Writes    results/benchmark_baselines.json
+In RESULTS.md  claim 1: AUROC of the hypothesis-only classifier on the official test split.
+          Retraction table: share of labels that the hypothesis string alone predicts.
+
 One script reproduces every number in the "text baselines on the benchmarks" section:
 
   python scripts/download_data.py            # pinned dataset revisions, checksums verified

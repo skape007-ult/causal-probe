@@ -1,7 +1,12 @@
-"""Layer-wise linear probes with controls, from the cache (CPU).
+"""Train the linear probes: one per layer, with controls, from saved activations (CPU).
 
-Writes  results/probes_<model>_<tag>.json   (summary per layer, traceable numbers)
-        cache/<model>/<tag>/probe_oof.npz   (out-of-fold scores, reused by 05_confound.py)
+Computes  for every layer, how well a logistic regression on the activations predicts the benchmark's label (and the
+          model's own answer) on premises or stories it was not trained on, and the same for the controls below.
+Reads     cache/<model>/<tag>/  (activations, labels, the model's answers; written by 01_build_cache.py)
+Writes    results/probes_<model>_<tag>_C<C>.json    summary per layer
+          cache/<model>/<tag>/probe_oof_C<C>.npz    held-out score of every item
+In RESULTS.md  no number directly. The held-out scores feed 05_confound.py (claim 1: probes below the strongest
+          text-only classifier in all eight cells) and 05b_probe_content.py (claim 2: probe accuracies).
 
 Targets (final position, all layers, PROBE_SEEDS x N_FOLDS grouped folds):
   gold        the benchmark label

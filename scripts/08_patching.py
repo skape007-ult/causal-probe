@@ -1,12 +1,15 @@
-"""Tier 2b: where does a change of variable in the prompt reach the answer position?
-Activation patching on Corr2Cause minimal pairs.
+"""Activation patching: where does a change of variable in the prompt reach the answer position? Needs the model (GPU).
+
+Computes  for pairs of prompts that differ in one variable, how much of the difference between their answers comes back
+          when the activations of one are copied into the other, per layer and group of tokens
+Reads     data/raw/corr2cause/train.csv  (the pairs are built from it by src/causal_probe/patch.py) and the model's weights
+Writes    results/patching_<model><suffix>.json and cache/<model>/patching<suffix>.npz  (raw numbers per pair)
+In RESULTS.md  no number: patching supports none of the three claims. Its results are in report Section 4.2.
 
 Scope (Tier 2 audit, finding 14). The models do not separate these pairs by gold label (mean D is
 about zero), and the effect size below is normalised by each pair's own D. So the result localises
 where ANY difference between the two prompts reaches the final token, not where a causal judgement
 is made. The random-donor control is uninformative as run (few pairs have a donor; finding 15).
-
-Writes results/patching_<model>.json and cache/<model>/patching.npz (raw per-pair numbers).
 
 Part A  residual-stream patching, clean -> corrupt, for every (layer, token region), plus a
         random-donor control (same layer/region, donor = clean run of an unrelated premise with

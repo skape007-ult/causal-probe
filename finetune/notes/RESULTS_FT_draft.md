@@ -87,7 +87,7 @@ For A on ID48, within seed:
   - AUROC falls much less than F1 does, so part of the F1 drop is a shift of the threshold rather than lost
     ranking.
   - The authors' full files add 722 and 360 items on the same 21 premises. On the paraphrasing extras A's F1 is
-    0.08, which is most of the full-file drop (0.586).
+    0.08; the extras account for 40% of the full-file drop (official test 0.844 → full file 0.586).
   - Intervals on the 21-premise sets are rough.
   - No robust/fragile or between-condition claim is made from this table [table audit 2–6].
 
@@ -124,8 +124,11 @@ For A on ID48, within seed:
 ## What this does not show
 - **Scope:** one model (1.5B), LoRA, one benchmark, one draw of each training set.
 - **"Not shown" is not "absent":** the intervals are given.
-- **E6 (representations):** in progress.
-- **E7, E8 (causal interventions):** not registered and not run.
+- **E6 (representations):** done and audited (`finetune/notes/audit_e6_raw.md`, PASS WITH
+  CONDITIONS); not reported on this page.
+- **E7, E8 (causal interventions):** registered (Amendment 3), then deferred before any intervention, because the
+  pre-intervention diagnostics showed the design could not give an informative null and could not test E8
+  (Amendment 4).
 
 ## Audit
 Independent reviewer, given code and result files only (`finetune/notes/audit_behaviour_raw.md`, 21 Nov). Verdict:

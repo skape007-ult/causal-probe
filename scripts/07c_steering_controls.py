@@ -1,5 +1,13 @@
-"""Matched controls for the steering result (added after the Tier 2 audit, finding 2 and 5).
-Needs the model (GPU). Writes results/steering_controls_<model>_<tag>.json.
+"""Steering with matched controls (added after the Tier 2 audit, finding 2 and 5). Needs the model (GPU).
+
+Computes  how far the answer moves when a gold-label direction is added to the activations, and where that effect
+          ranks among directions built in the same way from shuffled labels
+Reads     cache/<model>/<tag>/  (activations, labels, the model's answers), the model's weights, and
+          results/steering_<model>_<tag>.json  (layer and regularisation, if that run exists)
+Writes    results/steering_controls_<model>_<tag>[_hyp].json         summary; _hyp = last token of the hypothesis
+          cache/<model>/<tag>/steering_controls[_hyp].npz            answer logit difference per item and direction
+In RESULTS.md  claim 3: the slopes of the four cases that exceed their controls. 07e_steering_multiplicity.py counts
+          the comparisons and first ranks from the files written here; 07d_steering_settle.py is the repeated test.
 
 Question. Is the effect of a steered direction on the answer larger than that of directions of the
 same KIND that carry no label information? Three random directions were too few to say, and

@@ -42,7 +42,7 @@ CHECKPOINTS = ROOT / "checkpoints"
 LORA = {"qwen0.5b-lora": ("qwen0.5b", CHECKPOINTS / "qwen0.5b-lora" / "final")}
 ALL_MODELS = list(MODELS) + list(REMOTE_MODELS) + list(LORA)
 
-# Subsample sizes (see EXPLAINER.md decision log for the arithmetic).
+# Subsample sizes (arithmetic: decision D4 in notes/process/decision_log.md).
 C2C_PROBE_PREMISES = 300      # premises sampled from train
 C2C_PROBE_PER_PREMISE = 8     # 4 positive + 4 negative hypotheses per premise
 C2C_DEBIASED_BLOCKS = 25      # debiased pool: 25 blocks x 48 hypothesis strings x (1 valid + 1 invalid)

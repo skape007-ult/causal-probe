@@ -2,7 +2,7 @@
 # Sequential overnight queue (one heavy job at a time on an 8 GB machine). Safe to re-run:
 # every step skips itself if its output already exists.
 set -u
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../../.."
 PY=.venv/bin/python
 mkdir -p logs
 step () {  # step <output-file-that-marks-done> <log> <cmd...>

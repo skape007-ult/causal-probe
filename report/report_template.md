@@ -1,6 +1,6 @@
 # Do small LLMs represent causal answers they fail to give? A probing, steering and patching study
 
-Technical report. Every number in a table comes from `results/*.json` via `scripts/12_tables.py`; the source file is named under each table. Figures are drawn from the same files by `scripts/06_figures.py`. For background on any method see `EXPLAINER.md`.
+Technical report. Every number in a table comes from `results/*.json` via `scripts/12_tables.py`; the source file is named under each table. Figures are drawn from the same files by `scripts/06_figures.py`. For background on any method see `EXPLAINER.md`. Labels that start with D, as in "decision D…", are entries in the [decision log](../notes/process/decision_log.md); the numbered audits are described under [Audits](#6-audits).
 
 ## 1. Question and summary
 
@@ -629,7 +629,7 @@ Each tier was reviewed by a fresh reviewer agent. The reviews of results receive
 - **Gemma generation check** is first-token-only on 100 items per set.
 - **Labels as released.** Public reports of label errors in both benchmarks exist and were not checked.
 - **CLadder few-shot demonstrations** come from stories that also occur among the evaluated items.
-- **No fine-tuning tier.** The planned LoRA comparison was dropped for compute reasons (decision D20).
+- **Fine-tuning is reported separately.** The planned LoRA comparison was dropped from this study for compute reasons (decision D20). A fine-tuning follow-up lives on branch [`exp/finetune`](https://github.com/skape007-ult/causal-probe/tree/exp/finetune) and is reported separately.
 
 ## 8. Interpretation and what I'd do next
 
@@ -702,6 +702,35 @@ LoRA fine-tuning (the optional second half of Tier 3) was dropped when the heavy
 ![attribution](../figures/fig8_attribution_validation.png)
 
 **Components.** Attribution patching (one gradient) agrees with real patching for the ten highest-ranked components of each model and pair kind. Among ten random components the agreement is driven by one or two large ones; without them the two estimates can disagree in sign. So: accurate for the largest components, not a complete ranking. Component names such as L14H5 are block numbers; residual index 15 is the output of block 14.
+
+### Appendix E. Scope and pre-registration record
+
+The text of this appendix was part of the README until December 2026. It is unchanged apart from the headings and one table reference.
+
+#### What was pre-registered, what passed, what was retracted
+
+- **Pre-registered** (written in the decision log before any probe was run, D11): on report-half items the model answers wrongly, gold-probe accuracy must exceed 0.5, a TF-IDF baseline and a template prior, by 95% confidence-interval lower bounds. Layer selection on one half of the premises, reporting on the other.
+- **Passed as coded.** In the current result files that criterion is met for Qwen2.5-1.5B and Gemma-2-2B on CLadder, in variants also on Corr2Cause, and for all four models on the debiased pool. One cell (Qwen2.5-1.5B on Corr2Cause, as first run) was logged as a positive result on Thursday night.
+- **Retracted** after an independent audit of code and results on Friday: the pre-registered baselines were too weak. The audit showed that the hypothesis string alone predicts {{benchmark_baselines.json|corr2cause_balanced_pool/baselines/hypothesis_only/accuracy|pct}} of labels in the pool, and that "accuracy above 0.5 on wrongly answered items" is not a chance test when those items are mostly one class.
+- **Added after seeing results** (and therefore not pre-registered): the hypothesis-string, question-only and parsed-feature baselines (D18); the audited criterion, probe versus strongest text-only baseline (D19); the debiased pool (D21); the ladder of baselines on it (D25); matched steering controls (D24); the adjacency test, its second version and its transfer arm (D27, `notes/log.md` 13 November). Each of D18 to D25 can only make the claim harder to pass; the adjacency test is exploratory, and one of its changes made a positive reading easier (report 4.4, "Status"). The pre-registered analysis is still reported in full next to them.
+
+#### What this shows / what it does not
+
+*Shows:*
+- For these models, on these two benchmarks, a linear probe's above-chance accuracy for the gold label is almost entirely accounted for by what text-only classifiers extract from the prompt. On the debiased pool no probe's gain in accuracy over a text-only stack with one tuned setting is demonstrable for any of five models; gains in AUROC over that stack are one to two thousandths, with intervals that exclude zero for Qwen2.5-3B and Qwen2.5-7B only (report Section 3.6).
+- On the released Corr2Cause data, a classifier that sees only the hypothesis ranks valid above invalid test items with AUROC {{benchmark_baselines.json|corr2cause_official_splits/test/hypothesis_only/auroc|ci}}; this follows from the benchmark's variable-naming construction (details and prior work: `report/benchmark_text_baselines.md`).
+
+*Does not show:*
+- That these models contain no causal-reasoning structure at all: a linear probe at three token positions is a limited instrument, and absence of evidence here is not evidence of absence.
+- Anything about models that can do the task. Interventions ran on models of up to 3 billion parameters; Qwen2.5-7B and Gemma-2-9B were analysed for answers and probes only, and none of the six models can do the task.
+- That any of these models "uses an adjacency feature": the one clear causal effect is at the answer position, where it shows only that the answer is there.
+- That the benchmarks are unsuitable for their purpose. Zero-shot evaluation, which the benchmarks were designed for, cannot exploit a label prior it has never seen. The finding concerns classifiers trained on in-distribution items, which includes probes.
+
+#### Further results (not headline claims)
+
+- **Behaviour.** The four smaller models answer both benchmarks at or near chance; part of that is answer bias, and the bias-free ranking score is near 0.5 as well (table in Section 3.1). Qwen2.5-7B (4-bit) is at chance on the debiased pool when all items are ranked at once and follows validity weakly inside a hypothesis string (results page, claim 2).
+- **Patching.** A change of one variable in the prompt reaches the answer position at 60 to 70% of the network's depth (four models). When the edit leaves the correct answer unchanged the answer logit moves by an amount of the same order as when it changes it (four models); in Qwen2.5-0.5B it moves as much, and its sign follows where the queried variable stands in the premise, not validity (a pattern that Qwen2.5-1.5B and Qwen2.5-3B do not reproduce): this locates where a prompt difference arrives, not where a judgement is made.
+- **In the report's appendix:** logit lens, cross-model comparison, sparse-autoencoder features, attribution patching of components.
 
 ## References
 

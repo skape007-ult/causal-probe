@@ -1,5 +1,13 @@
 """What does the gold-label probe add, and what does it read? Debiased Corr2Cause pool, CPU only.
 
+Computes  the probe's accuracy next to a ladder of text-only baselines on the same items, whether the probe adds
+          anything to them, and which properties of an item it reads
+Reads     cache/<model>/c2c_debiased/  (activations; held-out probe scores from 04_probes.py) and
+          results/confound_<model>_c2c_debiased.json  (the chosen layer and regularisation, from 05_confound.py)
+Writes    results/probe_content_<model>_c2c_debiased.json
+In RESULTS.md  claim 2: the probe accuracies, the lookup (`template_x_statements_naming_the_pair`), the hand-written
+          parse (`hand_parse_all_features`), and the ladder figure.
+
 POST-HOC analysis (13 Nov; requested after the debiased-pool probe results, then revised after the
 third independent audit, notes/audit_debiased_raw.md). It does not change the pre-registered or the
 audited criterion, which stay in 05_confound.py.

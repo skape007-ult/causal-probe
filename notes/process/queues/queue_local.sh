@@ -3,7 +3,7 @@
 # a step is skipped if its output exists. A cache step stopped by the swap watchdog is retried
 # up to three times (it resumes from finished chunks) after memory has settled.
 set -u
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../../.."
 PY=.venv/bin/python
 step () {  # step <output file> <log name> <command...>
   local out="$1" log="$2"; shift 2

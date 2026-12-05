@@ -95,7 +95,7 @@ def c2c_debiased_pool(train: list[dict], seed: int = SEED,
     premise, scores exactly 0.50 by construction. (A first version balanced strings over the
     whole pool only. Under premise-held-out folds a string's label rate in the training folds
     then mirrors its rate in the test fold, and a hypothesis-only classifier scored 0.32 - below
-    chance; and a premise-only classifier scored 0.72. See decision D21 in EXPLAINER.md.)
+    chance; and a premise-only classifier scored 0.72. See decision D21 in notes/process/decision_log.md.)
 
     Items carry `block` (int). Order: by block, then hypothesis string, then label.
     HAZARD: because of that order, even positions hold invalid and odd positions valid items. Never
@@ -229,7 +229,7 @@ def stratified_sample(items: list[dict], n: int, keys: tuple[str, ...], seed: in
     # ARM laptop and on x86, so the "same" seeded sample differed between machines (2271 of 3000
     # items shared). The line is kept as it was, because every laptop result was computed from the
     # sample it gives here; `cladder_sample` now returns the laptop's sample from a committed list
-    # of ids on every machine. See notes/log.md and EXPLAINER.md decision D28.
+    # of ids on every machine. See notes/log.md and decision D28 in notes/process/decision_log.md.
     for j in np.argsort(-(quota - alloc))[: n - alloc.sum()]:
         alloc[j] += 1
     out = []

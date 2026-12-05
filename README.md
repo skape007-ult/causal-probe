@@ -95,6 +95,10 @@ git status --short && git diff --stat
 
 </details>
 
+## Follow-up: fine-tuning study
+
+A follow-up on branch [`exp/finetune`](https://github.com/skape007-ult/causal-probe/tree/exp/finetune) asks: when Qwen2.5-1.5B-Instruct is LoRA fine-tuned on Corr2Cause, what has it learned: the causal structure, or what can be had without it? It was pre-registered before any fine-tuned model existed and reviewed independently twice ([`finetune/PREREG.md`](https://github.com/skape007-ult/causal-probe/blob/exp/finetune/finetune/PREREG.md)); 21 models were fine-tuned. Its results write-up is a draft: it was audited (pass with conditions, no blocking finding), and its wording waits for the owner's approval ([`finetune/notes/RESULTS_FT_draft.md`](https://github.com/skape007-ult/causal-probe/blob/exp/finetune/finetune/notes/RESULTS_FT_draft.md)). It is reported separately from this study.
+
 ## Models, benchmarks, licence
 
 - **Models:** Qwen2.5-0.5B, 1.5B and 3B and Gemma-2-2B (probes, steering, patching); Qwen2.5-7B in 4-bit and Gemma-2-9B (answers, and probes on the debiased pool). All are the instruction-tuned versions.

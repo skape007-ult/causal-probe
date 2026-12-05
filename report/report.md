@@ -1790,7 +1790,7 @@ Each tier was reviewed by a fresh reviewer agent. The reviews of results receive
 - **Gemma generation check** is first-token-only on 100 items per set.
 - **Labels as released.** Public reports of label errors in both benchmarks exist and were not checked.
 - **CLadder few-shot demonstrations** come from stories that also occur among the evaluated items.
-- **No fine-tuning tier.** The planned LoRA comparison was dropped for compute reasons (decision D20).
+- **Fine-tuning is reported separately.** The planned LoRA comparison was dropped from this study for compute reasons (decision D20). A fine-tuning follow-up lives on branch [`exp/finetune`](https://github.com/skape007-ult/causal-probe/tree/exp/finetune) and is reported separately.
 
 ## 8. Interpretation and what I'd do next
 

@@ -171,7 +171,7 @@ flowchart LR
     R --> L2[remaining layers] --> O[Yes - No logit difference]
 ```
 
-*(A LoRA fine-tuning tier was planned and dropped for compute reasons; see [decision D20](notes/process/decision_log.md).)*
+*(A LoRA fine-tuning tier was planned for this study and dropped for compute reasons; see [decision D20](notes/process/decision_log.md). A fine-tuning follow-up lives on branch [`exp/finetune`](https://github.com/skape007-ult/causal-probe/tree/exp/finetune) and is reported separately.)*
 
 ### Reading a comparison with control directions
 **First among 20 controls, and how many times you looked.** If a real direction were just one more draw from the family of its 20 control directions, its place among the 21 would be anyone's: first with probability 1 in 21, about 5%. So "larger than all 20 controls" is the weakest result 20 controls can give, and it stops being remarkable once several such comparisons are made. When this was written the project had made 12 on the debiased pool (three models, two token positions, two kinds of direction); about 0.57 first places are expected by chance and 2 were seen, which happens by chance about one time in nine. (With the fourth model: 16 comparisons, 0.76 expected, 3 seen; and the count of first places turned out to be the wrong summary, see the entry after next.) Three habits follow. Report the rank and the number of comparisons next to every "beyond all controls". Ask whether the result is also first in the neighbouring comparisons (other token, other model): a real effect usually is, a lucky draw usually is not. And remember that more controls on the same data only sharpen one percentile; an independent draw of the direction (fit it on other data) is what replication means here.
